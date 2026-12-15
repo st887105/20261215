@@ -308,7 +308,7 @@ img{max-width:100%}
       <div class="brand-title">畢業影片製作：說出我的畢業感言</div>
     </div>
     <span class="user-chip only-desktop hidden" id="userChip"></span>
-    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.0</button>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.1</button>
   </div>
 </header>
 <div class="env-banner" id="envBanner"></div>
@@ -323,12 +323,12 @@ img{max-width:100%}
       <div class="card stack">
         <div class="tag tag-blue">🎬 今天的任務</div>
         <div class="card-title">六年的回憶，你想對誰說謝謝？</div>
-        <p class="card-sub">先錄下自己的畢業感言，用 Canva 的 AI 自動字幕加上字幕並校對，最後和小組合成一支畢業影片！</p>
+        <p class="card-sub">先錄下自己的畢業感言，用 Canva 的 AI 自動字幕加上字幕並校對，最後和小組一起拍一段 10 秒左右的畢業影片！</p>
         <div class="scene small">
           ✍️ 第一關　寫下我的畢業感言稿<br>
           ⚖️ 第二關　素材與權利：照片、音樂可以隨便用嗎？<br>
           🎙️ 第三關　錄製感言＋AI 自動字幕校對<br>
-          🎞️ 第四關　小組合成：分鏡與分工<br>
+          🎞️ 第四關　小組 10 秒影片：看學長姐作品、分鏡、錄製加字幕<br>
           🍿 第五關　上傳、首映會、心得
         </div>
       </div>
@@ -375,8 +375,8 @@ img{max-width:100%}
         <div class="card-title">✍️ 寫下我的畢業感言稿</div>
         <p class="card-sub">先回答三個問題，再把它們串成一段 <b>20～30 秒</b>的感言稿（大約 80～120 字）。寫好按「🔊 試念計時」，聽聽看長度剛不剛好。</p>
         <div>
-          <label class="label" for="thankWho">① 我最想謝謝誰？為什麼？</label>
-          <input class="input" data-voice="1" id="thankWho" maxlength="80" placeholder="我想謝謝五年級的導師，因為……">
+          <label class="label" for="thankWho">① 我想謝謝學校裡的哪一位老師或同學？為什麼？（要說出是誰喔）</label>
+          <input class="input" data-voice="1" id="thankWho" maxlength="80" placeholder="我想謝謝五年級的林老師／同班的小華，因為……">
         </div>
         <div>
           <label class="label" for="memory">② 六年來最難忘的一件事</label>
@@ -427,7 +427,9 @@ img{max-width:100%}
               ② 錄下自己念感言稿，或上傳用平板錄好的影片，等影片完全上傳好<br>
               ③ 點選影片，找到「<b>字幕</b>」功能，按「產生字幕」<br>
               ④ 對照你的感言稿，一句一句檢查，把 AI 聽錯的字改掉<br>
-              ⑤ 回到這裡，記錄 AI 聽錯了哪些字</div>
+              ⑤ 回到這裡，記錄 AI 聽錯了哪些字<br>
+              ⑥ 字幕檢查好後，按「分享」→「下載」，檔案類型選 <b>MP4 影片</b>，上傳到「學生作品畫廊」繳交，資料夾選「<b data-cfg-text="galleryFolder"></b>」</div>
+            <a class="btn btn-dark btn-sm" data-cfg-href="galleryUrl" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🖼️ 開啟學生作品畫廊 ↗</a>
             <a class="btn btn-dark btn-sm" data-cfg-href="canvaUrl" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🎨 開啟 Canva ↗</a>
             <div class="care-note">💡 Canva 的介面會更新，按鈕的名稱或位置可能跟這裡寫的不太一樣。找不到時，打開右邊的「Canva 字幕小抄」或問老師。</div>
           </div>
@@ -439,6 +441,7 @@ img{max-width:100%}
           </div>
         </div>
         <label class="check"><input type="checkbox" id="captionsDone"> <span>我已經用 Canva 產生字幕，也檢查完每一句了</span></label>
+        <label class="check"><input type="checkbox" class="chk chk-3"> <span>我已經把有字幕的感言影片上傳到學生作品畫廊了</span></label>
         <div class="section-title">🔍 AI 聽錯紀錄表</div>
         <div class="small muted">左邊填 AI 字幕寫錯的字，右邊填你改成的字。一列寫一個錯誤。</div>
         <div class="stack" id="fixBox"></div>
@@ -462,11 +465,22 @@ img{max-width:100%}
     <div class="stage hidden" id="stage-4">
       <div class="card stack">
         <div class="row-wrap"><span class="tag tag-blue">第四關・小組</span><span class="tag">+100 XP</span></div>
-        <div class="card-title">🎞️ 小組合成：分鏡與分工</div>
-        <p class="card-sub">每個人的感言影片都做好了！現在和小組一起，把大家的片段接成一支完整的畢業影片。</p>
+        <div class="card-title">🎞️ 小組 10 秒畢業影片</div>
+        <p class="card-sub">老師會把大家分組。每一組拍一段 <b>10 秒左右</b>的影片，加上字幕，第五關再上傳到學生作品畫廊。</p>
+
+        <div class="fact">
+          <div class="section-title" style="font-size:16px">🎬 先看學長姐的畢業影片</div>
+          <div class="small">打開學校網站，點上方選單的「<b>各屆畢業歌</b>」，就能看到 2019～2026 每一屆的畢業影片。看看他們怎麼開場、怎麼結尾，字幕放在哪裡。</div>
+          <a class="btn btn-dark btn-sm mt-1" href="https://www.cces.ptc.edu.tw/nss/p/index" target="_blank" rel="noopener" style="align-self:flex-start">🏫 開啟車城國小網站 ↗</a>
+        </div>
+
+        <div class="fact">
+          <div class="section-title" style="font-size:16px">👥 分組名單</div>
+          <div class="small">分組由老師分配，老師會在課堂上公布名單。請照老師公布的組別和組員填寫下面兩格，不要自己換組喔。</div>
+        </div>
 
         <details class="acc">
-          <summary>👀 先看範例：一支畢業影片的分鏡（左右滑動）</summary>
+          <summary>👀 先看範例：10 秒影片的分鏡（左右滑動）</summary>
           <div class="acc-body">
             <div class="carousel">
               <div class="car-track" id="carTrack"></div>
@@ -481,11 +495,11 @@ img{max-width:100%}
 
         <div class="grid-2">
           <div>
-            <label class="label" for="groupName">小組名稱</label>
+            <label class="label" for="groupName">我的組別（老師分配的）</label>
             <input class="input" id="groupName" maxlength="30" placeholder="601 第二組">
           </div>
           <div>
-            <label class="label" for="members">組員（姓名用頓號分開）</label>
+            <label class="label" for="members">組員（照老師的名單，姓名用頓號分開）</label>
             <input class="input" id="members" maxlength="60" placeholder="小華、小美、阿明">
           </div>
         </div>
@@ -493,26 +507,27 @@ img{max-width:100%}
           <label class="label" for="myRole">我在小組負責</label>
           <select class="select" id="myRole">
             <option value="">請選擇</option>
-            <option>剪輯：把每個人的片段接起來</option>
-            <option>片頭片尾設計</option>
-            <option>字幕總檢查</option>
-            <option>音樂與轉場</option>
-            <option>照片素材整理（記得先問過同學）</option>
+            <option>拍攝：負責錄影</option>
+            <option>演出：在鏡頭前說話或表演</option>
+            <option>字幕：加字幕並檢查錯字</option>
+            <option>剪輯：把畫面剪成 10 秒左右</option>
+            <option>片頭片尾與音樂（只用 Canva 內建）</option>
           </select>
         </div>
-        <div class="section-title">📋 小組分鏡表（至少寫 4 幕，每幕至少 4 字）</div>
+        <div class="section-title">📋 10 秒分鏡表（至少寫 3 個鏡頭，每個至少 4 字）</div>
         <div class="stack" id="sceneBox"></div>
         <details class="acc" open>
-          <summary>怎麼在 Canva 合成？</summary>
+          <summary>怎麼錄製、加字幕？</summary>
           <div class="acc-body small stack">
-            <div>① 由一位組員建立新的「影片」設計，按「分享」加入組員，權限選「可編輯」<br>
-              ② 每個人把自己有字幕的感言影片複製到這份設計，按分鏡表排好順序<br>
-              ③ 加上片頭、片尾和轉場；背景音樂只用 Canva 內建的<br>
-              ④ 最後整支看一遍，檢查每一段的字幕</div>
+            <div>① 照分鏡表拍攝，整支影片控制在 <b>10 秒左右</b>（8～12 秒都可以）<br>
+              ② 由一位組員在 Canva 建立新的「影片」設計，按「分享」加入組員，權限選「可編輯」<br>
+              ③ 把拍好的影片放進去，用 AI 自動字幕加上字幕，<b>每一句都要檢查</b>，人名、地名最容易聽錯<br>
+              ④ 背景音樂只用 Canva 內建的；整支看一遍，確認時間和字幕都沒問題<br>
+              ⑤ 第五關把小組影片下載成 MP4，上傳到「學生作品畫廊」繳交</div>
             <a class="btn btn-dark btn-sm" data-cfg-href="canvaUrl" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🎨 開啟 Canva ↗</a>
           </div>
         </details>
-        <label class="check"><input type="checkbox" class="chk chk-4"> <span>我的片段已經放進小組的影片裡了</span></label>
+        <label class="check"><input type="checkbox" class="chk chk-4"> <span>我們小組的 10 秒影片已經錄好，字幕也檢查過了</span></label>
         <div class="row-wrap">
           <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
           <button class="btn btn-primary" onclick="finishStage4()">完成，前往第五關 →</button>
@@ -660,8 +675,9 @@ img{max-width:100%}
 /* ===================== 單元設定：畢業影片製作（六年級） ===================== */
 // ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz4UG8_ziHv_yOepyPBofcFXRmdHO95HnDoFjXfgj5bA2tYEouHUUQ39XG4gj4ouzdEog/exec';
-const APP_VERSION = 'v1.0';
+const APP_VERSION = 'v1.1';
 const CHANGELOG = [
+  { version: 'v1.1', date: '2026-12-15', desc: '第一關第 ① 題改成感謝學校裡的一位老師或同學；第四關改成小組 10 秒影片：連到學校網站「各屆畢業歌」看學長姐作品、分組依老師名單、10 秒分鏡表（至少 3 個鏡頭）、錄製並加字幕；第三關個人感言影片也要上傳到學生作品畫廊繳交。' },
   { version: 'v1.0', date: '2026-12-14', desc: '初版：五關闖關（個人感言稿與試念計時 → 素材與權利 5 題 → Canva 錄製感言、AI 自動字幕與聽錯紀錄表 → 小組分鏡與分工 → 上傳作品畫廊、首映會互評與心得），PTC 帳號登入、語音輸入、自動存檔，教師主控台表格／清單／圖卡三檢視。作品畫廊網址與資料夾在試算表 Config 修改。' }
 ];
 
@@ -679,9 +695,9 @@ const RIGHTS = [
   { id: 'r4', q: '4. 有一張照片拍到同學的名牌和家裡的地址，怎麼辦？', opts: ['沒關係，大家都認識他', '換一張，或把名牌和地址遮起來', '把照片調暗一點就好'], ans: 1, exp: '姓名、地址都是個人資料，公開前要保護好。' },
   { id: 'r5', q: '5. 想放一段導師上課的影片，給全校看，要怎麼做？', opts: ['偷偷放進去給老師驚喜', '不用問，老師一定會同意', '先問老師可不可以放'], ans: 2, exp: '老師也有自己的肖像權，要先徵求同意。' }
 ];
-const SCENE_HINTS = ['片頭：影片標題、小組名稱', '第一位組員的感言', '第二位組員的感言', '第三位組員的感言', '大家的合照（都問過了）', '片尾：謝謝大家、製作名單'];
+const SCENE_HINTS = ['鏡頭 1（0～3 秒）：開場，例如校門口、小組名稱', '鏡頭 2（3～7 秒）：大家想說的一句話', '鏡頭 3（7～10 秒）：結尾，例如一起說「謝謝車城國小」', '鏡頭 4（可不寫）：字幕要放哪些字'];
 const EXAMPLES = [
-  { title: '範例分鏡：謝謝你，車城國小', scenes: ['片頭｜校門口照片＋標題「謝謝你，車城國小」', '小華｜謝謝導師教我數學', '小美｜最難忘的是畢業旅行', '阿明｜想對國中的自己說：要勇敢', '全組合照（都問過大家了）', '片尾｜製作名單＋音樂淡出'] },
+  { title: '範例分鏡：謝謝你，車城國小（10 秒）', scenes: ['0～3 秒｜校門口，字幕「601 第二組」', '3～7 秒｜三個人輪流說「謝謝老師」「謝謝同學」「我們畢業了」', '7～10 秒｜全組一起揮手說「謝謝車城國小！」', '字幕｜每句話都上字幕，檢查有沒有錯字'] },
   { title: '範例：一段感言的字幕校對', scenes: ['AI 字幕：謝謝「車程」國小的老師', '改成：謝謝「車城」國小的老師', 'AI 字幕：我最難忘的是「海神館」', '改成：我最難忘的是「海生館」', '原因：地名、專有名詞 AI 比較容易聽錯'] }
 ];
 const TIPS = [
@@ -703,7 +719,7 @@ const UNIT = {
     { n: 1, icon: '✍️', title: '感言稿' },
     { n: 2, icon: '⚖️', title: '素材與權利' },
     { n: 3, icon: '🎙️', title: '錄製＋字幕' },
-    { n: 4, icon: '🎞️', title: '小組合成' },
+    { n: 4, icon: '🎞️', title: '小組 10 秒影片' },
     { n: 5, icon: '🍿', title: '首映會' }
   ],
   TEXT_FIELDS: ['thankWho', 'memory', 'futureMsg', 'script', 'recordSec', 'aiThought', 'groupName', 'members', 'videoTitle', 'peerGroup', 'peerPraise'],
@@ -797,6 +813,7 @@ function timeScript() {
 }
 function finishStage1() {
   for (const id of ['thankWho', 'memory', 'futureMsg']) if (countChars($(id).value) < 4) { showToast('三個問題都要回答喔', 'error'); $(id).focus(); return; }
+  if (!/老師|同學|校長|主任|阿姨|叔叔|學長|學姐|學姊|學弟|學妹/.test($('thankWho').value)) { showToast('第 ① 題要寫出你想謝謝的是學校裡的哪位老師或同學', 'error'); $('thankWho').focus(); return; }
   if (!needChars('script', 60, '感言稿')) return;
   saveStepAndGo(2);
 }
@@ -835,6 +852,7 @@ function finishStage3() {
   const sec = Number($('recordSec').value);
   if (!sec || sec < 5) { showToast('請填影片長幾秒', 'error'); $('recordSec').focus(); return; }
   if (!$('captionsDone').checked) { showToast('產生字幕並檢查完後，請打勾', 'error'); return; }
+  if (!allChecked(3)) { showToast('把感言影片上傳到學生作品畫廊後，請打勾', 'error'); return; }
   const rows = state.fixes.rows.filter(r => r.a.trim() && r.b.trim());
   if (!rows.length && !$('noErrors').checked) { showToast('請至少記一個 AI 聽錯的字；真的沒錯就勾「一個字都沒有聽錯」', 'error'); return; }
   if (!needChars('aiThought', 15, '你的想法')) return;
@@ -851,12 +869,12 @@ function renderScenes() {
 }
 function finishStage4() {
   readSceneInputs();
-  if (countChars($('groupName').value) < 2) { showToast('請寫小組名稱', 'error'); $('groupName').focus(); return; }
+  if (countChars($('groupName').value) < 2) { showToast('請寫老師分配的組別', 'error'); $('groupName').focus(); return; }
   if (countChars($('members').value) < 2) { showToast('請寫組員姓名', 'error'); $('members').focus(); return; }
   if (!$('myRole').value) { showToast('請選你在小組負責什麼', 'error'); return; }
   const filled = SCENE_HINTS.filter((_, i) => countChars(state.scenes['s' + (i + 1)]) >= 4).length;
-  if (filled < 4) { showToast('分鏡表至少要寫 4 幕（每幕至少 4 字）', 'error'); return; }
-  if (!allChecked(4)) { showToast('把你的片段放進小組影片後，請打勾', 'error'); return; }
+  if (filled < 3) { showToast('分鏡表至少要寫 3 個鏡頭（每個至少 4 字）', 'error'); return; }
+  if (!allChecked(4)) { showToast('小組影片錄好、字幕檢查過後，請打勾', 'error'); return; }
   saveStepAndGo(5);
 }
 
